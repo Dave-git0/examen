@@ -1,52 +1,48 @@
 /*
   SEMANA 11 - EVALUACION PRACTICA
-  Archivo con errores intencionales.
-
-  Instruccion:
-  - Corrige este archivo usando VS Code y la consola del navegador.
-  - No borres la funcionalidad esperada.
-  - Documenta cada error en docs/03-bitacora-depuracion.md.
-  - Debes conservar evidencia del antes y del despues.
+  Archivo corregido.
 */
 
 const form = document.getElementById("formRegistro");
 const btnLimpiar = document.getElementById("btnLimpiar");
-const btnEjemplos = document.getElementById("btnEjemplo");
-const panelMensajes = document.getElementById("panelMensaje");
+const btnEjemplos = document.getElementById("btnEjemplos");
+const panelMensajes = document.getElementById("panelMensajes");
 const tablaRegistros = document.getElementById("tablaRegistros");
 const resumen = document.getElementById("resumen");
 
 const registros = [];
 
-form.addEventListener("submit", validarRegistro());
+form.addEventListener("submit", validarRegistro);
 btnLimpiar.addEventListener("click", limpiarFormulario);
 btnEjemplos.addEventListener("click", cargarCasosPrueba);
 
 function validarRegistro(evento) {
+  evento.preventDefault();
+
   const nombre = document.getElementById("nombre").value.trim();
-  const correo = document.getElementById("email").value.trim();
-  const edad = document.getElementById("edad").value;
-  const nota = document.getElementById("nota").value;
-  const asistencia = document.getElementById("asistencia").value;
+  const correo = document.getElementById("correo").value.trim();
+  const edad = Number(document.getElementById("edad").value);
+  const nota = Number(document.getElementById("nota").value);
+  const asistencia = Number(document.getElementById("asistencia").value);
   const proyecto = document.getElementById("proyecto").value.trim();
   const linea = document.getElementById("linea").value;
 
-  if (nombre.length < 3 {
+  if (nombre.length < 3) {
     mostrarMensaje("El nombre debe tener minimo 3 caracteres.", "error");
     return;
   }
 
-  if (!correo.includes("@") && !correo.includes(".")) {
+  if (!correo.includes("@") || !correo.includes(".")) {
     mostrarMensaje("El correo debe tener un formato valido.", "error");
     return;
   }
 
-  if (edad >= 12) {
+  if (edad < 12) {
     mostrarMensaje("La edad minima para participar es de 12 anos.", "error");
     return;
   }
 
-  if (nota < 0 && nota > 5) {
+  if (nota < 0 || nota > 5) {
     mostrarMensaje("La nota debe estar entre 0.0 y 5.0.", "error");
     return;
   }
@@ -101,20 +97,24 @@ function obtenerRecomendacion(estado, edad, linea) {
     case "web":
       recomendacion = "Fortalecer estructura HTML, estilos CSS y validaciones JS.";
       break;
+
     case "datos":
       recomendacion = "Revisar calidad de datos, entradas, salidas y consistencia.";
       break;
+
     case "automatizacion":
       recomendacion = "Documentar tareas repetitivas y validar resultados automatizados.";
       break;
+
     case "formulario":
       recomendacion = "Mejorar reglas de validacion y mensajes al usuario.";
       break;
+
     default:
       recomendacion = "Completar la informacion del proyecto.";
   }
 
-  if (estado = "No aprobado") {
+  if (estado === "No aprobado") {
     recomendacion = "Requiere acompanamiento docente y nueva prueba funcional.";
   }
 
@@ -129,12 +129,14 @@ function renderizarTabla() {
   tablaRegistros.innerHTML = "";
 
   if (registros.length === 0) {
-    tablaRegistros.innerHTML = '<tr><td colspan="7" class="empty">No hay registros validados.</td></tr>';
+    tablaRegistros.innerHTML =
+      '<tr><td colspan="7" class="empty">No hay registros validados.</td></tr>';
     return;
   }
 
-  for (let i = 0; i <= registros.length; i++) {
+  for (let i = 0; i < registros.length; i++) {
     const registro = registros[i];
+
     const fila = document.createElement("tr");
 
     fila.innerHTML = `
@@ -152,16 +154,26 @@ function renderizarTabla() {
 }
 
 function actualizarResumen() {
-  const aprobados = registros.filter((registro) => registro.estado === "Aprobado").length;
-  const mejora = registros.filter((registro) => registro.estado === "Plan de mejora").length;
-  const noAprobados = registros.filter((registro) => registro.estado === "No aprobado").length;
+  const aprobados = registros.filter(
+    (registro) => registro.estado === "Aprobado"
+  ).length;
+
+  const mejora = registros.filter(
+    (registro) => registro.estado === "Plan de mejora"
+  ).length;
+
+  const noAprobados = registros.filter(
+    (registro) => registro.estado === "No aprobado"
+  ).length;
 
   resumen.innerHTML = `
     <strong>Resumen:</strong>
-    <span>Total: ${registros.length} |
-    Aprobados: ${aprobados} |
-    Plan de mejora: ${mejora} |
-    No aprobados: ${noAprobados}</span>
+    <span>
+      Total: ${registros.length} |
+      Aprobados: ${aprobados} |
+      Plan de mejora: ${mejora} |
+      No aprobados: ${noAprobados}
+    </span>
   `;
 }
 
@@ -179,12 +191,20 @@ function formatearLinea(linea) {
 function claseEstado(estado) {
   if (estado === "Aprobado") return "aprobado";
   if (estado === "Plan de mejora") return "plan";
+
   return "no-aprobado";
 }
 
 function mostrarMensaje(texto, tipo) {
-  panelResultado.textContent = texto;
-  panelMensajes.classlist.remove("oculto", "error", "success", "warning");
+  panelMensajes.textContent = texto;
+
+  panelMensajes.classList.remove(
+    "oculto",
+    "error",
+    "success",
+    "warning"
+  );
+
   panelMensajes.classList.add(tipo);
 }
 
@@ -224,10 +244,21 @@ function cargarCasosPrueba() {
   ];
 
   for (let i = 0; i < casos.length; i++) {
-    registros.push(casos[i]);
+    const caso = casos[i];
+
+    caso.estado = calcularEstado(caso.nota, caso.asistencia);
+
+    caso.recomendacion = obtenerRecomendacion(
+      caso.estado,
+      caso.edad,
+      caso.linea
+    );
+
+    registros.push(caso);
   }
 
   renderizarTabla();
   actualizarResumen();
+
   mostrarMensaje("Casos de prueba cargados.", "success");
 }

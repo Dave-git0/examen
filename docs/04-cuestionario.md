@@ -1,7 +1,5 @@
 # 04 - Cuestionario Semana 11
 
-Responde el cuestionario en este mismo archivo. Algunas preguntas son de seleccion multiple y otras son abiertas.
-
 ## Preguntas de seleccion multiple
 
 ### 1. Que es un error de sintaxis en JavaScript?
@@ -13,6 +11,7 @@ D. Un error exclusivo de CSS.
 
 Respuesta:
 
+A. Un error que ocurre cuando el codigo esta mal escrito.
 
 
 ### 2. Que herramienta del navegador permite revisar errores de JavaScript?
@@ -24,6 +23,7 @@ D. Descargas.
 
 Respuesta:
 
+B. Consola.
 
 
 ### 3. Que significa que `document.getElementById("btnEnviar")` devuelva `null`?
@@ -35,6 +35,7 @@ D. Que el navegador no soporta HTML.
 
 Respuesta:
 
+B. Que no existe un elemento con ese ID o no esta disponible en ese momento.
 
 
 ### 4. Que hace `event.preventDefault()` en un formulario?
@@ -46,6 +47,7 @@ D. Cambia el color del formulario.
 
 Respuesta:
 
+A. Evita que el formulario recargue o envie la pagina automaticamente.
 
 
 ### 5. Cual es una buena practica al depurar?
@@ -57,6 +59,7 @@ D. Borrar todo el archivo.
 
 Respuesta:
 
+C. Corregir una cosa, probar y documentar.
 
 
 ### 6. Que estructura permite tomar decisiones?
@@ -68,6 +71,7 @@ D. `src`.
 
 Respuesta:
 
+A. `if`.
 
 
 ### 7. Que estructura permite recorrer varios registros?
@@ -79,6 +83,7 @@ D. `href`.
 
 Respuesta:
 
+A. `for`.
 
 
 ### 8. Que problema puede causar este codigo?
@@ -86,71 +91,3 @@ Respuesta:
 ```js
 let nota = document.getElementById("nota").value;
 let suma = nota + 1;
-```
-
-A. Que `nota` se trate como texto y no como numero.  
-B. Que el HTML se borre.  
-C. Que el CSS no cargue.  
-D. Ningun problema posible.
-
-Respuesta:
-
-
-
-### 9. Que operador debe usarse para comparar igualdad estricta en JavaScript?
-
-A. `=`  
-B. `==`  
-C. `===`  
-D. `=>`
-
-Respuesta:
-
-
-
-### 10. Que error hay en este fragmento?
-
-```js
-if (edad >= 18 {
-  console.log("Mayor de edad");
-}
-```
-
-A. Falta un parentesis de cierre.  
-B. Falta una etiqueta HTML.  
-C. Sobra la palabra edad.  
-D. No se puede usar `if`.
-
-Respuesta:
-
-
-
-## Preguntas abiertas
-
-### 11. Explica con tus palabras que es depurar codigo.
-
-Respuesta:
-
-
-
-### 12. Cual es la diferencia entre un error de sintaxis y un error logico?
-
-Respuesta:
-
-
-
-### 13. Por que es importante documentar los errores encontrados?
-
-Respuesta:
-
-
-
-### 14. Describe una prueba que realizaste para comprobar que el sistema funcionaba.
-
-Respuesta:
-
-
-
-### 15. Que relacion tiene el control de flujos con la validacion de formularios?
-
-Respuesta:
